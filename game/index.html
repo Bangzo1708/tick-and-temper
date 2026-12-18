@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick &amp; Temper — Duel of the Clocksmiths</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <aside id="rail">
+    <div id="brand">
+      <svg id="brand-gear" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L58 16 L72 10 L76 24 L91 24 L89 39 L103 45 L94 56 L103 67 L89 73 L91 88 L76 88 L72 102 L58 96 L50 108 L42 96 L28 102 L24 88 L9 88 L11 73 L-3 67 L6 56 L-3 45 L11 39 L9 24 L24 24 L28 10 L42 16 Z" transform="translate(0,-6) scale(0.94)" fill="#f5a623"/><circle cx="47" cy="47" r="15" fill="#171233"/><circle cx="47" cy="47" r="7.5" fill="#ffd97a"/></svg>
+      <h1>TICK<br>&amp; TEMPER</h1>
+      <p class="tagline">Duel of the Clocksmiths</p>
+    </div>
+    <section id="scoreboard" aria-label="Score">
+      <div class="score-row foe">
+        <span class="score-name">● MASTER VOSS</span>
+        <span class="score-hp" id="foe-hp">30</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill foe" id="foe-hp-bar"></div></div>
+      <div class="score-row you">
+        <span class="score-name">● YOU</span>
+        <span class="score-hp" id="you-hp">30</span>
+      </div>
+      <div class="hp-track"><div class="hp-fill you" id="you-hp-bar"></div></div>
+      <div id="round-line">ROUND <b id="round-no">1</b> · <span id="phase-label">Your move</span></div>
+      <div id="tension-box">
+        <span class="tension-label">TENSION</span>
+        <span id="tension-pips" aria-label="Tension"></span>
+        <b id="tension-num">3/3</b>
+      </div>
+      <div id="resonance-box">Resonance <b id="resonance-state">— play two of a suit —</b></div>
+    </section>
+    <nav id="controls">
+      <button id="end-turn" type="button">END TURN » <kbd>Space</kbd></button>
+      <button id="new-duel" type="button">NEW DUEL <kbd>R</kbd></button>
+    </nav>
+    <section id="log-box" aria-label="Duel log">
+      <h2>WORKSHOP LOG</h2>
+      <ol id="log"></ol>
+    </section>
+    <p id="keys-help">Click a card, then a bench.<br>Keys <kbd>1</kbd>–<kbd>5</kbd> pick · <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd> bench · <kbd>Space</kbd> end turn</p>
+  </aside>
+
+  <main id="table" aria-label="Duel table">
+    <div id="foe-row" class="duelist-row">
+      <div class="portrait foe-portrait" aria-hidden="true"><span class="portrait-face serif">V</span><span class="portrait-name">MASTER<br>VOSS</span></div>
+      <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+      <div class="deck-pile" id="foe-deck"><span class="deck-count">18</span><span class="deck-label">DECK</span></div>
+    </div>
+
+    <div id="foe-benches" class="benches" aria-label="Opponent workbenches"></div>
+
+    <div id="divider">
+      <span class="divider-line"></span>
+      <span id="banner">● WIND YOUR CREATIONS ●</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <div id="you-benches" class="benches" aria-label="Your workbenches"></div>
+
+    <div id="you-row" class="duelist-row">
+      <div class="portrait you-portrait" aria-hidden="true"><span class="portrait-face serif">A</span><span class="portrait-name">YOU<br>APPRENTICE</span></div>
+      <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="you-deck"><span class="deck-count">18</span><span class="deck-label">DECK</span></div>
+    </div>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card"></div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
